@@ -1,22 +1,23 @@
-// useLocalStorage.js
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
-const useLocalStorage = (key, initialValue) => {
-  const [storedValue, setStoredValue] = useState(() => {
-    try {
-      const item = window.localStorage.getItem(key);
-      return item ? JSON.parse(item) : initialValue;
-    } catch (error) {
-      console.error(error);
-      return initialValue;
+export function useLocalStorage(key, initialValue, version = 1) {
+  const [state, setState] = useState(() => {
+    const raw = localStorage.getItem(key);
+    if (!raw) {
+      return { version, data: initialValue };
     }
+
+    const parsed = JSON.parse(raw);
+    if (parsed.version !== version) {
+      return { version, data: initialValue };
+    }
+
+    return parsed;
   });
 
   useEffect(() => {
-    window.localStorage.setItem(key, JSON.stringify(storedValue));
-  }, [key, storedValue]);
+    localStorage.setItem(key, JSON.stringify(state));
+  }, [key, state]);
 
-  return [storedValue, setStoredValue];
-};
-
-export default useLocalStorage;
+  return [state.data, (data) => setState({ version, data })];
+}

@@ -1,11 +1,7 @@
-// Button.jsx
-
-const Button = ({ onClick, children }) => {
+export default function Button({ children, onClick }) {
   return (
-    <button className="button" onClick={onClick}>
+    <button className="ui-button" onClick={onClick}>
       {children}
     </button>
   );
-};
-
-export default Button;
+}
