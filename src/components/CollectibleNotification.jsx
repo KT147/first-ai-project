@@ -29,3 +29,6 @@ export default function CollectibleNotification({ collectible, onClose }) {
   );
 }
 
+
+
+

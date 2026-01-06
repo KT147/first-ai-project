@@ -24,3 +24,6 @@ export default function Plantdex({ onClose, collectibles }) {
   );
 }
 
+
+
+
